@@ -1,0 +1,64 @@
+
+        :root {
+            --bg-primary: #080f1e;
+            --bg-secondary: #0f192b;
+            --sidebar-bg: #0d162a;
+            --text-light: #e0e7ff;
+            --text-muted: #aab8d0;
+            --accent-green: #38b2ac; 
+            --accent-blue: #4299e1;
+            --accent-red: #e53e3e; 
+            --accent-yellow: #ecc94b; 
+            --shadow-heavy: rgba(0, 0, 0, 0.7);
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Inter', sans-serif; min-height: 100vh; background: var(--bg-primary); color: var(--text-light); display: flex; overflow-x: hidden; }
+        .sidebar { width: 280px; background: var(--sidebar-bg); padding: 30px 20px; box-shadow: 4px 0 15px var(--shadow-heavy); display: flex; flex-direction: column; border-right: 3px solid var(--accent-yellow); }
+        .sidebar .logo { font-size: 32px; font-weight: 800; color: var(--accent-yellow); text-align: center; margin-bottom: 40px; }
+        .sidebar-nav a { display: flex; align-items: center; padding: 15px 20px; margin-bottom: 12px; border-radius: 10px; color: var(--text-muted); text-decoration: none; transition: all 0.3s ease; }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background-color: rgba(236, 201, 75, 0.2); color: var(--accent-yellow); transform: translateX(5px); box-shadow: 0 0 15px rgba(236, 201, 75, 0.4); }
+        .sidebar-nav a .fa-solid { margin-right: 15px; font-size: 20px; }
+        .sidebar-bottom { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .main-content { flex-grow: 1; padding: 30px; display: flex; flex-direction: column; }
+        .top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 30px; }
+        .top-bar h1 { font-size: 2.5em; font-weight: 800; color: var(--accent-yellow); margin: 0; }
+        .top-bar p { font-size: 1.1em; color: var(--text-muted); margin-top: 5px; }
+        .table-section { display: flex; flex-direction: column; gap: 30px; width: 100%; }
+        .management-table-container { background: var(--bg-secondary); padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px var(--shadow-heavy); overflow-x: auto; animation: fadeIn 0.5s ease-out; }
+        .management-table-container h2 { font-size: 1.5em; color: var(--accent-yellow); border-bottom: 2px solid rgba(255, 255, 255, 0.1); padding-bottom: 15px; margin-top: 0; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .data-table th { color: var(--accent-yellow); font-weight: 600; text-transform: uppercase; font-size: 0.85em; }
+        .data-table tr:hover { background-color: #15223a; }
+        .data-table .action-btn { border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.9em; transition: background 0.2s; margin-right: 5px; color: var(--text-light); }
+        .data-table .edit-btn { background: var(--accent-blue); }
+        .data-table .edit-btn:hover { background: #3182ce; }
+        .data-table .delete-btn { background: var(--accent-red); }
+        .data-table .delete-btn:hover { background: #c53030; }
+        .data-table .publish-btn { background: var(--accent-green); }
+        .data-table .publish-btn:hover { background: #2c7a7b; }
+        .data-table .action-form { display: inline; }
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: 8px; font-weight: 600; animation: fadeIn 0.3s ease-out; }
+        .alert.success { background-color: rgba(56, 178, 172, 0.3); border: 1px solid var(--accent-green); color: var(--accent-green); }
+        .alert.error { background-color: rgba(229, 62, 62, 0.3); border: 1px solid var(--accent-red); color: var(--accent-red); }
+        .alert.warning { background-color: rgba(236, 201, 75, 0.2); border: 1px solid var(--accent-yellow); color: var(--accent-yellow); }
+        .form-section { background: var(--bg-secondary); padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px var(--shadow-heavy); margin-bottom: 30px; border-left: 5px solid var(--accent-blue); animation: fadeIn 0.5s ease-out; }
+        .form-section h2 { color: var(--accent-blue); margin-top: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(66, 153, 225, 0.3); margin-bottom: 20px; }
+        .form-section[style*="border-left: 5px solid var(--accent-yellow);"] h2 { color: var(--accent-yellow); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-muted); }
+        .form-group input[type="text"], 
+        .form-group input[type="number"], 
+        .form-group textarea { width: 100%; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; background-color: var(--bg-primary); color: var(--text-light); font-size: 1em; transition: border-color 0.3s; }
+        .form-group input[type="text"]:focus, 
+        .form-group input[type="number"]:focus, 
+        .form-group textarea:focus { border-color: var(--accent-blue); outline: none; box-shadow: 0 0 5px rgba(66, 153, 225, 0.5); }
+        .form-group textarea { min-height: 150px; resize: vertical; }
+        .form-actions { display: flex; justify-content: flex-end; gap: 10px; }
+        .form-actions button, .form-actions a.cancel-btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 1em; font-weight: 600; transition: background 0.3s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;}
+        .form-actions .submit-btn { background: var(--accent-green); color: var(--text-light); }
+        .form-actions .submit-btn:hover { background: #2c7a7b; }
+        .form-actions .cancel-btn { background: var(--text-muted); color: var(--bg-secondary); }
+        .form-actions .cancel-btn:hover { background: #90a4c0; }
+        .rating-stars { color: var(--accent-yellow); font-size: 1.1em; }

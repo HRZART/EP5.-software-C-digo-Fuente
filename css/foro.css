@@ -1,0 +1,339 @@
+        /* --- ESTILOS GENERALES Y DE FORO --- */
+        :root {
+            --bg-primary: #0a0e1c; --bg-secondary: #0f182c; --sidebar-bg: #0d152a;
+            --text-light: #e0e7ff; --text-muted: #aab8d0; --accent-green: #38b2ac;
+            --accent-blue: #4299e1; --accent-red: #e53e3e; --shadow-heavy: rgba(0, 0, 0, 0.7);
+            --danger-color: #f56565; /* Definición del color de logout */
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; font-family: 'Inter', sans-serif; min-height: 100vh; 
+            background: var(--bg-primary); color: var(--text-light); display: flex; 
+            overflow-x: hidden; 
+        }
+        
+        /* Sidebar container */
+        .sidebar { 
+            width: 280px; background: var(--sidebar-bg); padding: 30px 20px; 
+            box-shadow: 4px 0 15px var(--shadow-heavy); display: flex; 
+            flex-direction: column; border-right: 1px solid rgba(255, 255, 255, 0.05); 
+        }
+        .sidebar .logo { 
+            font-size: 32px; font-weight: 800; color: var(--accent-green); 
+            text-align: center; margin-bottom: 40px; 
+            text-shadow: 0 0 15px rgba(56, 178, 172, 0.5); 
+        }
+        
+        .sidebar-nav-wrapper { 
+            display: flex; flex-direction: column; flex-grow: 1; 
+        }
+
+        .sidebar-nav {
+            flex-grow: 1; 
+        }
+        
+        .sidebar-nav a { 
+            display: flex; align-items: center; padding: 15px 20px; 
+            margin-bottom: 12px; border-radius: 10px; color: var(--text-muted); 
+            text-decoration: none; font-weight: 500; transition: all 0.3s ease; 
+            position: relative; background: transparent; overflow: hidden;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Efecto Hover */
+        .sidebar-nav a:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            transform: skewX(-20deg);
+            z-index: 0;
+        }
+
+        .sidebar-nav a:hover:before {
+            left: 0;
+        }
+        
+        .sidebar-nav a:hover, 
+        .sidebar-nav a.active { 
+            background-color: rgba(66, 153, 225, 0.2); 
+            color: var(--accent-blue); 
+            transform: translateX(5px); 
+            box-shadow: 0 0 15px rgba(66, 153, 225, 0.4); 
+        }
+        .sidebar-nav a.active span {
+            font-weight: 700;
+        }
+        
+        .sidebar-nav a .fa-solid { 
+            margin-right: 15px; font-size: 20px; position: relative; z-index: 1; 
+        }
+        
+        /* Estilos para Cerrar Sesión (logout-link) */
+        .sidebar-nav a.logout-link {
+            background-color: var(--danger-color); 
+            color: white;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(245, 101, 101, 0.4);
+            transform: none; 
+            font-weight: 600;
+        }
+
+        .sidebar-nav a.logout-link:hover {
+            background-color: #c53030;
+            color: white;
+            transform: translateY(-2px); 
+            box-shadow: 0 0 20px rgba(245, 101, 101, 0.7);
+        }
+        
+        .sidebar-nav a.logout-link:before {
+            background: none; 
+        }
+
+        .sidebar-nav a.logout-link .fa-solid {
+            color: white; 
+        }
+
+        .sidebar-bottom { display: none; } 
+
+        .main-content { 
+            flex-grow: 1; padding: 30px; display: flex; flex-direction: column; 
+        }
+        .top-bar { 
+            width: 100%; display: flex; justify-content: space-between; 
+            align-items: center; padding-bottom: 30px; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08); 
+            margin-bottom: 30px; 
+        }
+        .top-bar h1 { 
+            font-size: 2.2em; font-weight: 700; color: var(--accent-blue); 
+            text-shadow: 0 0 10px rgba(66, 153, 225, 0.3); margin: 0; 
+        }
+        .action-container { display: flex; align-items: center; gap: 20px; }
+        .search-bar { position: relative; }
+        .search-bar input { 
+            width: 250px; padding: 10px 15px 10px 40px; 
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; 
+            background: var(--bg-secondary); color: var(--text-light); 
+            transition: all 0.3s ease; 
+        }
+        .search-bar i { 
+            position: absolute; left: 15px; top: 50%; transform: translateY(-50%); 
+            color: var(--text-muted); 
+        }
+        .forum-header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 20px; padding: 15px 20px; 
+            background: rgba(66, 153, 225, 0.1); border-radius: 10px; 
+            border-left: 5px solid var(--accent-blue); 
+            animation: fadeIn 0.5s ease-out; /* Animación al cargar el header */
+        }
+        .forum-header h2 { margin: 0; font-size: 1.5em; color: var(--text-light); }
+        .new-topic-btn { 
+            padding: 10px 20px; background-color: var(--accent-green); color: var(--bg-primary); 
+            border-radius: 8px; font-weight: 600; cursor: pointer; transition: background-color 0.2s, transform 0.2s; 
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: none;
+            box-shadow: 0 4px 10px rgba(56, 178, 172, 0.4); /* Sombra inicial */
+        }
+        .new-topic-btn:hover { 
+            background-color: #2c938f; 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 15px rgba(56, 178, 172, 0.6); /* Sombra más fuerte al hover */
+        }
+        .topic-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+        .topic-table th, .topic-table td { padding: 15px 20px; text-align: left; }
+        .topic-table thead th { 
+            color: var(--accent-blue); font-weight: 600; text-transform: uppercase; 
+            font-size: 0.9em; border-bottom: 2px solid rgba(66, 153, 225, 0.3); 
+            background: var(--bg-secondary); position: sticky; top: 0; 
+        }
+        
+        /* --- ESTILOS MEJORADOS PARA FILAS DEL HILO --- */
+        .topic-row { 
+            background: var(--bg-secondary); 
+            border-radius: 12px; /* Ligeramente más redondeado */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease; 
+            border: 1px solid transparent; /* Borde sutil */
+            animation: fadeIn 0.5s ease-out; /* Animación al cargar cada fila */
+        }
+        .topic-row:hover { 
+            background-color: #152035; /* Un tono más oscuro */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), 0 0 10px rgba(66, 153, 225, 0.3); 
+            cursor: pointer; 
+            transform: translateY(-4px); /* Sutil elevación */
+            border-color: var(--accent-blue); /* Borde azul al hacer hover */
+        }
+        .topic-link { 
+            display: block; text-decoration: none; color: var(--text-light); 
+            font-weight: 600; /* Título más destacado */
+            transition: color 0.3s ease;
+        }
+        .topic-row:hover .topic-link { color: var(--accent-blue); }
+
+        .topic-meta { 
+            color: var(--text-muted); 
+            font-size: 0.9em; 
+            transition: color 0.3s ease;
+        }
+        .topic-row:hover .topic-meta {
+            color: var(--text-light);
+        }
+
+        .tag { 
+            display: inline-block; padding: 4px 10px; border-radius: 6px; 
+            font-size: 0.75em; font-weight: 700; margin-right: 12px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .topic-row:hover .tag {
+            transform: scale(1.05);
+        }
+        .tag-alumno { background-color: rgba(66, 153, 225, 0.4); color: #c3dafe; }
+        .tag-maestro { background-color: rgba(56, 178, 172, 0.4); color: #c6f6d5; }
+
+        /* Resaltar Respuestas y Vistas */
+        .response-count, .view-count { 
+            font-weight: 800; 
+            font-size: 1.1em;
+            transition: color 0.3s ease, transform 0.2s;
+        }
+        .response-count { 
+            color: var(--accent-green); 
+            text-shadow: 0 0 8px rgba(56, 178, 172, 0.5);
+        }
+        .view-count { 
+            color: var(--accent-blue); 
+            text-shadow: 0 0 8px rgba(66, 153, 225, 0.5);
+        }
+        .topic-row:hover .response-count, .topic-row:hover .view-count {
+            transform: scale(1.1);
+        }
+
+        .no-data { 
+            color: var(--text-muted); background: var(--bg-secondary); 
+            border: 1px solid rgba(255, 255, 255, 0.1); padding: 25px; 
+            border-radius: 12px; text-align: center; font-size: 1.1em; 
+            margin-top: 20px; 
+        }
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: 8px; font-weight: 500; }
+        .alert-success { background-color: rgba(56, 178, 172, 0.2); border: 1px solid var(--accent-green); color: var(--accent-green); }
+        .alert-error { background-color: rgba(229, 62, 62, 0.2); border: 1px solid var(--accent-red); color: var(--accent-red); }
+
+        /* --- ESTILOS DEL MODAL --- */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7); 
+            padding-top: 50px;
+        }
+
+        .modal-content {
+            background-color: var(--bg-secondary);
+            margin: 5% auto; 
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 80%;
+            max-width: 700px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px var(--shadow-heavy);
+            animation: fadeIn 0.4s ease-out; /* Animación de entrada del modal */
+        }
+
+        .modal-content h2 {
+            color: var(--accent-blue);
+            margin-top: 0;
+            border-bottom: 2px solid rgba(66, 153, 225, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .modal-content label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .modal-content input[type="text"],
+        .modal-content textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--bg-primary);
+            color: var(--text-light);
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+        .modal-content input[type="text"]:focus,
+        .modal-content textarea:focus {
+            border-color: var(--accent-green);
+            outline: none;
+            box-shadow: 0 0 5px rgba(56, 178, 172, 0.5);
+        }
+        
+        /* Estilo específico para el campo de archivo */
+        .modal-content input[type="file"] {
+            border: 1px solid var(--accent-green);
+            background: var(--bg-primary);
+            color: var(--accent-green);
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            display: block; /* Asegura que tome todo el ancho */
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            color: var(--text-muted);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--accent-red);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            padding: 10px 20px; 
+            background-color: var(--accent-blue); 
+            color: var(--bg-primary); 
+            border-radius: 8px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: background-color 0.2s, transform 0.2s; 
+            border: none;
+            box-shadow: 0 4px 10px rgba(66, 153, 225, 0.4);
+        }
+        .submit-btn:hover {
+            background-color: #3182ce;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(66, 153, 225, 0.6);
+        }
+        
+        /* Estilo para destacar campos inválidos */
+        .modal-content input[type="text"].invalid,
+        .modal-content textarea.invalid {
+            border-color: var(--accent-red);
+            box-shadow: 0 0 5px rgba(229, 62, 62, 0.5);
+        }

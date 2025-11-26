@@ -1,0 +1,745 @@
+    /* Tu CSS, con ajustes de contraste */
+    :root {
+        --bg-primary: #0a1128;
+        --bg-secondary: #121a36;
+        --bg-tertiary: #1a2342;
+        --sidebar-bg: #0d162a;
+        --text-light: #e0e7ff;
+        --text-muted: #aab8d0;
+        --accent-green: #38b2ac;
+        --accent-blue: #4299e1;
+        --accent-purple: #805ad5;
+        --accent-orange: #ed8936;
+        --accent-pink: #d53f8c;
+        --accent-red: #e53e3e;
+        --shadow-light: rgba(0, 0, 0, 0.4);
+        --shadow-heavy: rgba(0, 0, 0, 0.7);
+        --color-1: #4299e1;
+        --color-2: #805ad5;
+        --color-3: #d53f8c;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes headerGlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    @keyframes postIn { from { transform: translateY(50px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+    @keyframes shine { to { background-position: 200% center; } }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; min-height: 100vh; background: var(--bg-primary); color: var(--text-light); display: flex; overflow-x: hidden; }
+    .sidebar {
+        width: 280px;
+        background: var(--sidebar-bg);
+        padding: 30px 20px;
+        box-shadow: 4px 0 15px var(--shadow-heavy);
+        display: flex;
+        flex-direction: column;
+        animation: fadeIn 0.8s ease-out;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+    .sidebar .logo {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--accent-green);
+        text-align: center;
+        margin-bottom: 40px;
+        text-shadow: 0 0 15px rgba(56, 178, 172, 0.5);
+        letter-spacing: 1px;
+        transition: all 0.4s ease;
+    }
+    .sidebar .logo:hover {
+        transform: scale(1.05);
+        text-shadow: 0 0 25px rgba(56, 178, 172, 0.8);
+    }
+    .sidebar-nav {
+        flex-grow: 1;
+    }
+    .sidebar-nav a {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        font-weight: 500;
+    }
+    .sidebar-nav a:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        transform: skewX(-20deg);
+    }
+    .sidebar-nav a:hover:before {
+        left: 0;
+    }
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+        /* CAMBIO: Fondo de hover más oscuro y sutil */
+        background-color: rgba(66, 153, 225, 0.1); 
+        color: var(--accent-blue);
+        transform: translateX(5px);
+        /* CAMBIO: Sombra más sutil */
+        box-shadow: 0 0 10px rgba(66, 153, 225, 0.2); 
+    }
+    .sidebar-nav a .fa-solid {
+        margin-right: 15px;
+        font-size: 20px;
+        color: var(--text-muted);
+        transition: color 0.3s ease;
+    }
+    .sidebar-nav a:hover .fa-solid, .sidebar-nav a.active .fa-solid {
+        color: var(--accent-blue);
+    }
+    .sidebar-nav span {
+        font-weight: 600;
+        position: relative;
+        z-index: 1;
+    }
+    .sidebar-bottom {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .profile-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: var(--text-light);
+        padding: 10px 15px;
+        border-radius: 30px;
+        background: var(--bg-tertiary);
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px var(--shadow-light);
+        margin-bottom: 20px;
+    }
+    .profile-info:hover {
+        background: rgba(66, 153, 225, 0.2);
+        box-shadow: 0 0 20px rgba(66, 153, 225, 0.5);
+        transform: translateY(-2px);
+    }
+    .profile-info img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--accent-green);
+        box-shadow: 0 0 10px rgba(56, 178, 172, 0.5);
+    }
+    .profile-info .details {
+        line-height: 1.2;
+    }
+    .profile-info .name {
+        font-weight: 700;
+        font-size: 1.2em;
+        color: var(--accent-green);
+    }
+    .profile-info .role {
+        font-size: 0.9em;
+        color: var(--text-muted);
+    }
+    
+    /* ---------------------------------------------------- */
+    /* 📂 Estilos para archivos adjuntos como botón (MEJORADO) */
+    /* ---------------------------------------------------- */
+    .post-attachment-btn { /* REEMPLAZA a .post-file */
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+        padding: 10px 18px; 
+        background: linear-gradient(90deg, rgba(66, 153, 225, 0.15), rgba(128, 90, 213, 0.1));
+        border: 1px solid var(--accent-blue);
+        border-radius: 8px; 
+        color: var(--text-light); 
+        text-decoration: none;
+        font-weight: 600; 
+        margin-right: 10px;
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .post-attachment-btn:hover {
+        background: linear-gradient(90deg, rgba(66, 153, 225, 0.25), rgba(128, 90, 213, 0.2));
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 8px 20px rgba(66, 153, 225, 0.5); 
+        color: var(--accent-blue); 
+    }
+    .post-attachment-btn i { 
+        color: var(--accent-purple); 
+        font-size: 1.1em;
+    }
+    .post-attachments {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    
+    /* ---------------------------------------------------- */
+    /* 🎯 ESTILOS PARA LA SECCIÓN DE ENTREGAS DEL MAESTRO (Botón Centrado y Grande) */
+    /* ---------------------------------------------------- */
+    
+    /* Modificado para centrar los elementos verticalmente */
+    .task-delivery-summary {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 2px dashed rgba(255, 255, 255, 0.2); 
+        display: flex;
+        flex-direction: column; /* Apilar elementos (aunque solo quede el botón) */
+        align-items: center; /* Centrar horizontalmente */
+        gap: 15px;
+        text-align: center;
+    }
+
+    /* Se mantiene el delivery-count, aunque se elimine en el JS, por si se reintroduce */
+    .delivery-count {
+        font-size: 1.25em; 
+        font-weight: 700;
+        color: var(--accent-green); 
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+    }
+    
+    /* Modificado para que sea más grande */
+    .btn-view-deliveries {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center; /* Centrar contenido interno */
+        gap: 8px;
+        padding: 12px 30px; /* Agrandar padding */
+        font-size: 1.1em; /* Agrandar fuente */
+        min-width: 250px; /* Ancho mínimo para que se vea más grande */
+        background: linear-gradient(45deg, var(--accent-purple), #a178e6); 
+        color: var(--text-light);
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 4px 15px rgba(128, 90, 213, 0.4);
+    }
+    .btn-view-deliveries:hover {
+        background: linear-gradient(45deg, #a178e6, var(--accent-purple));
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(128, 90, 213, 0.7);
+    }
+    
+    /* Estilo para la lista de entregas dentro de la modal */
+    .delivery-list {
+        list-style: none;
+        padding: 0;
+        max-height: 400px; /* Limita la altura de la lista */
+        overflow-y: auto; /* Hace la lista scrollable */
+    }
+    .delivery-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: background-color 0.2s;
+    }
+    .delivery-list li:hover {
+        background-color: var(--bg-secondary);
+    }
+    .delivery-list li:last-child {
+        border-bottom: none;
+    }
+    .delivery-list .delivery-status-icon {
+        font-size: 1.2em;
+        margin-right: 15px;
+    }
+    .delivery-list .delivery-status-icon.submitted {
+        color: var(--accent-green);
+    }
+    .delivery-list .delivery-status-icon.missing {
+        color: var(--accent-orange);
+    }
+    
+    /* 💻 Contenido Principal */
+    .main-content { flex-grow: 1; padding: 30px; display: flex; flex-direction: column; }
+    .top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; padding-bottom: 30px; border-bottom: 2px solid; border-image: linear-gradient(to right, var(--color-1), var(--color-2), var(--color-3)) 1; animation: headerGlow 5s linear infinite; background-size: 200% 100%; margin-bottom: 30px;}
+    .top-bar h1 { font-size: 3em; font-weight: 800; color: transparent; background: linear-gradient(45deg, var(--color-1), var(--color-2), var(--color-3)); -webkit-background-clip: text; background-clip: text; animation: fadeIn 1s ease-out; letter-spacing: 2px; }
+    .class-page-container { display: flex; flex-grow: 1; gap: 30px; flex-wrap: wrap; }
+    .class-feed { flex-basis: 70%; min-width: 300px; display: flex; flex-direction: column; gap: 25px; }
+    .ia-recommendation { flex-basis: 30%; min-width: 250px; display: flex; flex-direction: column; gap: 25px; }
+    .post-card, .members-card, .ia-card { 
+        background: var(--bg-secondary); 
+        padding: 30px; 
+        border-radius: 20px; 
+        box-shadow: 0 10px 30px var(--shadow-heavy); 
+        border: 1px solid rgba(255, 255, 255, 0.15); 
+        transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; 
+        animation: postIn 0.8s ease-out forwards;
+    }
+    .post-card:hover, .members-card:hover, .ia-card:hover { 
+        transform: translateY(-8px) scale(1.01); 
+        box-shadow: 0 20px 40px var(--shadow-heavy); 
+        border-color: var(--accent-blue);
+    }
+    .post-card:nth-child(2) { animation-delay: 0.2s; }
+    .post-card:nth-child(3) { animation-delay: 0.4s; }
+    .post-card h3, .members-card h3 { 
+        font-size: 1.8em; 
+        color: var(--accent-blue); 
+        margin-top: 0; 
+        border-bottom: 2px solid rgba(66, 153, 225, 0.3);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    .post-card p { font-size: 1em; color: var(--text-light); line-height: 1.6; }
+    .post-card .post-meta { 
+        font-size: 0.9em; 
+        color: var(--text-muted); 
+        margin-top: 20px; 
+        border-top: 1px solid rgba(255, 255, 255, 0.05); 
+        padding-top: 15px; 
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .post-card .post-meta i {
+        color: var(--accent-green);
+    }
+
+    /* 📝 Formulario de Publicación */
+    .post-input-container { display: flex; flex-direction: column; gap: 15px; }
+    .post-input-container input, .post-input-container textarea, .post-input-container select,
+    #editPostModal input, #editPostModal textarea, #editPostModal select { 
+        width: 100%; 
+        padding: 15px; 
+        border-radius: 10px; 
+        border: 1px solid rgba(255, 255, 255, 0.1); /* Hago el borde más tenue (menos claro) */
+        background: var(--bg-tertiary); /* CAMBIO: Fondo más oscuro y sólido */
+        color: var(--text-light); 
+        font-family: inherit; 
+        font-size: 1em;
+        transition: all 0.3s ease;
+    }
+    .post-input-container input:focus, .post-input-container textarea:focus, .post-input-container select:focus,
+    #editPostModal input:focus, #editPostModal textarea:focus, #editPostModal select:focus {
+        outline: none;
+        border-color: var(--accent-green); /* CAMBIO: Uso el verde de énfasis al hacer foco */
+        box-shadow: 0 0 10px rgba(56, 178, 172, 0.5); /* Sombra verde de énfasis */
+        background: var(--bg-secondary); /* CAMBIO: Fondo al hacer foco ligeramente más claro que terciario */
+    }
+    .post-input-container input::placeholder, .post-input-container textarea::placeholder { color: var(--text-muted); }
+    .post-actions { display: flex; align-items: center; gap: 20px; justify-content: space-between; flex-wrap: wrap; margin-top: 10px; }
+    .post-actions .publish-btn, .modal-footer button { 
+        background: var(--accent-green); 
+        color: var(--bg-primary); 
+        padding: 14px 30px; 
+        border: none; 
+        border-radius: 10px; 
+        font-weight: 700; 
+        cursor: pointer; 
+        transition: all 0.3s ease; 
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 5px 15px rgba(56, 178, 172, 0.2);
+        font-size: 1.1em;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+    .publish-btn:before {
+        content: '';
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        transition: all 0.5s ease;
+    }
+    .publish-btn:hover:before {
+        left: 100%;
+    }
+    .publish-btn:hover, .modal-footer button:hover { 
+        transform: translateY(-3px); 
+        box-shadow: 0 8px 20px rgba(56, 178, 172, 0.4); 
+        background: #4de0d6;
+    }
+    .file-upload-container { display: flex; align-items: center; gap: 10px; flex-grow: 1; flex-wrap: wrap; }
+    .file-upload-label {
+        background: var(--bg-tertiary);
+        color: var(--text-light);
+        padding: 14px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+    }
+    .file-upload-label:hover { 
+        background: var(--bg-secondary);
+        color: var(--accent-blue);
+        transform: translateY(-2px);
+    }
+    .file-upload-input { display: none; }
+    .file-name { font-size: 0.9em; color: var(--text-muted); margin-left: 5px; }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-muted);
+        font-size: 0.9em;
+        font-weight: 500;
+    }
+
+    /* 🤖 Tarjeta de Recomendación de IA (Ajustado para mejor contraste y oscuridad) */
+/* 🤖 Tarjeta de Recomendación de IA (Ajustado para mejor contraste y oscuridad) */
+.ia-card { 
+    /* Fondo con un ligero gradiente oscuro para que se distinga sin ser claro */
+    /* CAMBIO 1: Gradiente más marcado con el púrpura de acento */
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(128, 90, 213, 0.05) 100%); 
+    padding: 25px; 
+    border-radius: 15px; 
+    /* CAMBIO 2: Sombra púrpura que da la sensación de emanar el color */
+    box-shadow: 0 5px 20px rgba(128, 90, 213, 0.3); 
+    border: 1px solid rgba(128, 90, 213, 0.4); /* Borde sutil púrpura, más visible */
+    position: relative; 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center; 
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    animation: none;
+    /* Efecto de luz interna para un toque futurista */
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset, 0 5px 20px rgba(128, 90, 213, 0.3);
+}
+
+.ia-card:hover {
+    transform: translateY(-5px); /* Desplazamiento sutilmente mayor */
+    /* CAMBIO 3: Sombra de hover más pronunciada con un brillo más intenso */
+    box-shadow: 0 12px 30px rgba(128, 90, 213, 0.8), 0 0 5px rgba(128, 90, 213, 0.5) inset; 
+    border-color: var(--accent-purple);
+}
+
+.ia-card h3 { 
+    color: var(--accent-purple); /* Título en púrpura para destacarlo */
+    font-size: 1.6em; 
+    margin-bottom: 5px; 
+    text-shadow: 0 0 8px rgba(128, 90, 213, 0.6); /* CAMBIO 4: Sombra de texto más fuerte */
+    border-bottom: 2px solid rgba(128, 90, 213, 0.5); /* Borde inferior más opaco */
+    padding-bottom: 10px;
+    width: 100%;
+    /* CAMBIO 5: Agregar un efecto de reflejo sutil */
+    position: relative;
+    z-index: 2;
+}
+/* Agregamos una pseudo-clase para un divisor más cool */
+.ia-card h3::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 3px;
+    background: var(--accent-purple);
+    border-radius: 5px;
+}
+
+.ia-card p.ia-category { 
+    font-size: 0.9em; 
+    color: var(--text-muted); 
+    font-weight: 500; 
+    margin-top: 5px;
+    /* CAMBIO 6: Un toque de estilo con letter-spacing */
+    letter-spacing: 0.5px;
+}
+.ia-card p.ia-description { 
+    font-size: 0.95em; 
+    color: var(--text-muted); 
+    line-height: 1.5; 
+    margin: 15px 0 25px 0; /* Aumentamos el margen inferior para separar del botón */
+}
+.ia-card .btn-ia-info { 
+    /* El botón ya está bien, solo ajustamos el hover para más 'pop' */
+    background: var(--accent-purple); 
+    color: var(--text-light); 
+    padding: 12px 25px; /* Ligeramente más grande */
+    border-radius: 8px; /* Ligeramente más cuadrado */
+    text-decoration: none; 
+    font-weight: 700; 
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); /* Curva de transición más suave */
+    box-shadow: 0 4px 15px rgba(128, 90, 213, 0.6); /* Sombra inicial más fuerte */
+    position: relative;
+    z-index: 2;
+}
+.ia-card .btn-ia-info:hover { 
+    transform: scale(1.05); /* Escala de hover más notoria */
+    box-shadow: 0 8px 30px rgba(128, 90, 213, 1), 0 0 10px #ffffff40 inset; /* Sombra intensa y luz interna al hacer hover */
+    background: #a178e6;
+}
+
+/* --- Mejoras para la recomendación dentro del Post --- */
+.post-ia-recommended {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* CAMBIO 7: Fondo más oscuro para mejorar el contraste */
+    background: rgba(128, 90, 213, 0.2); 
+    color: var(--accent-purple);
+    padding: 12px 18px; /* Ligeramente más padding */
+    border-radius: 10px; /* Bordes más suaves */
+    margin-top: 15px;
+    font-weight: 600;
+    /* CAMBIO 8: Borde púrpura más sólido */
+    border: 1px solid var(--accent-purple);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(128, 90, 213, 0.2); /* Sombra sutil */
+}
+.post-ia-recommended:hover {
+    transform: scale(1.01); /* Escala de hover más sutil aquí */
+    /* CAMBIO 9: Sombra de hover más sutil */
+    box-shadow: 0 4px 15px rgba(128, 90, 213, 0.6); 
+    background: rgba(128, 90, 213, 0.3); /* Fondo de hover más claro */
+}
+.post-ia-recommended i {
+    color: var(--accent-pink); /* CAMBIO 10: Usar un color diferente para el ícono para más contraste */
+    font-size: 1.2em;
+}
+.post-ia-recommended a {
+    color: var(--text-light); /* Enlace más claro para que resalte */
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent-purple);
+}
+.post-ia-recommended a:hover {
+    color: var(--accent-blue);
+    border-bottom: 1px solid var(--accent-blue);
+}
+    .search-bar { position: relative; }
+    .search-bar input { width: 100%; padding: 10px 15px 10px 40px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; background: var(--bg-secondary); color: var(--text-light); }
+    .search-bar i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    
+    .post-ia-recommended {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(128, 90, 213, 0.1);
+        color: var(--accent-purple);
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-weight: 600;
+        border: 1px solid rgba(128, 90, 213, 0.3);
+        transition: all 0.3s ease;
+    }
+    .post-ia-recommended:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 15px rgba(128, 90, 213, 0.4);
+    }
+    .members-card h3 {
+        color: var(--accent-pink);
+        border-bottom-color: rgba(213, 63, 140, 0.3);
+    }
+    .member-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .member-list li {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+    .member-list li:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .member-list li:hover {
+        background: rgba(255, 255, 255, 0.03);
+        transform: translateX(5px);
+        border-radius: 5px;
+    }
+    .member-avatar {
+        width: 45px;
+        height: 45px;
+        /* El color base del avatar del profesor/alumno */
+        background: var(--accent-green); 
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1.2em;
+        color: var(--bg-primary);
+        box-shadow: 0 0 10px rgba(56, 178, 172, 0.4);
+    }
+    /* Opcional: Estilo diferente para el avatar del Maestro */
+    .member-list li:has(.role:contains('Maestro')) .member-avatar {
+        background: var(--accent-purple);
+        color: var(--text-light);
+        box-shadow: 0 0 10px rgba(128, 90, 213, 0.4);
+    }
+    .member-info {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+    }
+    .member-info .name {
+        font-weight: 600;
+        font-size: 1.1em;
+        color: var(--text-light);
+    }
+    .member-info .role {
+        font-size: 0.8em;
+        color: var(--text-muted);
+    }
+    
+    /* Botones de acción en post (Delete y Nuevo Edit) */
+    .post-actions-meta {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-left: auto; /* Mueve los botones a la derecha */
+    }
+    
+    .delete-post-btn, .edit-post-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.2em;
+        transition: all 0.3s ease;
+    }
+    .delete-post-btn {
+        color: var(--accent-red);
+    }
+    .delete-post-btn:hover {
+        transform: scale(1.1);
+        color: #ff6b6b;
+    }
+    .edit-post-btn {
+        color: var(--accent-blue);
+    }
+    .edit-post-btn:hover {
+        transform: scale(1.1);
+        color: #63b3ed;
+    }
+
+    /* ⚡️ MODAL CSS */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        display: none; /* Oculto por defecto */
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        transition: opacity 0.3s ease;
+        opacity: 0;
+    }
+    .modal-overlay.active {
+        opacity: 1;
+        display: flex;
+    }
+    .modal-content {
+        background: var(--bg-tertiary);
+        padding: 30px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 600px;
+        box-shadow: 0 15px 40px var(--shadow-heavy);
+        transform: scale(0.95);
+        opacity: 0;
+        transition: all 0.3s ease-out;
+    }
+    .modal-overlay.active .modal-content {
+        transform: scale(1);
+        opacity: 1;
+    }
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+    .modal-header h2 {
+        margin: 0;
+        color: var(--accent-blue);
+    }
+    .close-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-size: 1.5em;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    .close-btn:hover {
+        color: var(--accent-red);
+    }
+    .modal-footer {
+        margin-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+    }
+    .modal-footer .cancel-btn {
+        background: var(--bg-secondary);
+        color: var(--text-muted);
+        padding: 14px 30px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 15px;
+    }
+    .modal-footer .cancel-btn:hover {
+        background: var(--bg-secondary);
+        color: var(--accent-red);
+        transform: translateY(-2px);
+    }
+    
+    /* 🎯 NUEVOS ESTILOS PARA EL BOTÓN CERRAR DE LA MODAL DE ENTREGAS */
+    .modal-actions .modal-close-btn { 
+        background: var(--bg-secondary);
+        color: var(--text-light);
+        padding: 12px 25px;
+        border: 2px solid var(--accent-blue);
+        border-radius: 25px; /* Más redondeado */
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .modal-actions .modal-close-btn:hover {
+        background: var(--accent-red); /* Cambia a rojo al pasar el ratón */
+        color: var(--text-light);
+        border-color: var(--accent-red);
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(229, 62, 62, 0.5);
+    }

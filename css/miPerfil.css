@@ -1,0 +1,313 @@
+        /* ---------------------------------------------------- */
+        /* CSS BASE Y SIDEBAR (Diseño Unificado) */
+        /* ---------------------------------------------------- */
+        :root {
+            --bg-primary: #0a1128;
+            --bg-secondary: #121a36;
+            --sidebar-bg: #0d162a;
+            --text-light: #e0e7ff;
+            --text-muted: #aab8d0;
+            --accent-green: #38b2ac;
+            --accent-blue: #4299e1;
+            --accent-orange: #ed8936;
+            --accent-red: #f56565;
+            --shadow-heavy: rgba(0, 0, 0, 0.7);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes textSlideIn { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            color: var(--text-light);
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR STYLES (SHARED) */
+        .sidebar { 
+            width: 280px; 
+            background: var(--sidebar-bg); 
+            padding: 30px 20px; 
+            box-shadow: 4px 0 15px var(--shadow-heavy); 
+            display: flex; 
+            flex-direction: column; 
+            animation: fadeIn 0.8s ease-out; 
+            border-right: 1px solid rgba(255, 255, 255, 0.05); 
+            flex-shrink: 0;
+        }
+        .sidebar .logo { 
+            font-size: 32px; font-weight: 800; color: var(--accent-green); text-align: center; margin-bottom: 40px; text-shadow: 0 0 15px rgba(56, 178, 172, 0.5); 
+        }
+        .sidebar-nav-wrapper { display: flex; flex-direction: column; flex-grow: 1; }
+        .sidebar-nav a { 
+            display: flex; align-items: center; padding: 15px 20px; margin-bottom: 12px; border-radius: 10px; color: var(--text-muted); text-decoration: none; transition: all 0.3s ease; position: relative; overflow: hidden; background: transparent;
+        }
+        .sidebar-nav a:before { 
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.1); transition: all 0.3s ease; transform: skewX(-20deg); z-index: 0; 
+        }
+        .sidebar-nav a:hover:before { left: 0; }
+        .sidebar-nav a:hover { color: var(--accent-blue); transform: translateX(5px); }
+        .sidebar-nav a.active { 
+            background-color: rgba(66, 153, 225, 0.2); color: var(--accent-blue); transform: translateX(5px); box-shadow: 0 0 15px rgba(66, 153, 225, 0.4); 
+        }
+        .sidebar-nav a .fa-solid { margin-right: 15px; font-size: 20px; position: relative; z-index: 1; }
+        .sidebar-nav span { font-weight: 600; position: relative; z-index: 1; }
+        .sidebar-nav a.logout-link {
+            background-color: var(--accent-red); color: white; margin-top: auto; box-shadow: 0 0 15px rgba(245, 101, 101, 0.4); transform: none; 
+        }
+        .sidebar-nav a.logout-link:hover {
+            background-color: #c53030; color: white; transform: translateX(5px); box-shadow: 0 0 20px rgba(245, 101, 101, 0.7);
+        }
+        .sidebar-nav a.logout-link:before { background: none; }
+        /* FIN DE SIDEBAR STYLES */
+
+        /* ---------------------------------------------------- */
+        /* CSS ESPECÍFICO DE PERFIL */
+        /* ---------------------------------------------------- */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .top-bar h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--text-light);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+            margin: 0;
+            animation: textSlideIn 0.8s ease-out;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .profile-card, .detail-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px var(--shadow-heavy);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-card {
+            text-align: center;
+        }
+        
+        .avatar-icon {
+            font-size: 100px;
+            color: var(--accent-green);
+            margin: 0 auto 20px;
+            text-shadow: 0 0 15px rgba(56, 178, 172, 0.5);
+        }
+
+        .profile-card h2 {
+            margin: 0 0 5px;
+            color: var(--text-light);
+            font-size: 1.8em;
+        }
+
+        .profile-card p {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .edit-btn {
+            background: var(--accent-green);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 25px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s;
+        }
+        
+        .edit-btn:hover {
+            background: #2c7a7b;
+            transform: translateY(-2px);
+        }
+
+        .detail-card h3 {
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+            font-size: 1.5em;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-item strong {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .detail-item span {
+            color: var(--text-muted);
+            font-weight: 400;
+            text-align: right; 
+        }
+        
+        /* --- Modal de Edición (ESTILOS) --- */
+        .editar-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none; /* Oculto por defecto */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        /* Clase para mostrar el modal */
+        .editar-modal.visible {
+            opacity: 1;
+            pointer-events: auto;
+            display: flex;
+        }
+
+        .editar-modal form {
+            background: var(--bg-secondary);
+            color: var(--text-light);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 30px var(--shadow-heavy);
+            max-width: 500px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .editar-modal h3 {
+            margin-top: 0;
+            color: var(--accent-orange);
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .editar-modal label {
+            font-weight: 500;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+
+        .editar-modal input {
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 1em;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-light);
+        }
+        
+        .editar-modal input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+            outline: none;
+        }
+
+        .editable {
+            /* Estilo visual para campos editables */
+            border: 1px solid var(--accent-orange) !important; 
+            background: rgba(237, 137, 54, 0.1) !important;
+        }
+        .editable:focus {
+            box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.5) !important;
+        }
+
+        .editar-modal button {
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .editar-modal button.submit-btn {
+            background-color: var(--accent-blue);
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .editar-modal button.submit-btn:hover {
+            background-color: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .editar-modal button.cancel-btn {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        .editar-modal button.cancel-btn:hover {
+            background-color: #c53030;
+            transform: translateY(-2px);
+        }
+
+        #alerta {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .alert-success { background-color: #38b2ac50; color: var(--accent-green); border: 1px solid var(--accent-green); }
+        .alert-error { background-color: #f5656550; color: var(--accent-red); border: 1px solid var(--accent-red); }
+        
+        /* MEDIA QUERIES para Responsividad Mejorada */
+        @media (max-width: 1200px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body { 
+                flex-direction: column; 
+            }
+            /* ... más media queries ... */
+        }

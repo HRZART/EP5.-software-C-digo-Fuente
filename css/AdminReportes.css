@@ -1,0 +1,289 @@
+        :root {
+            --bg-primary: #080f1e;
+            --bg-secondary: #0f192b;
+            --sidebar-bg: #0d162a;
+            --text-light: #e0e7ff;
+            --text-muted: #aab8d0;
+            --accent-green: #38b2ac;
+            --accent-blue: #4299e1;
+            --accent-purple: #805ad5;
+            --accent-red: #e53e3e;
+            --accent-yellow: #ecc94b;
+            --shadow-heavy: rgba(0, 0, 0, 0.7);
+            --hover-glow: #00e0ff;
+            --accent-highlight: #ffc470;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            color: var(--text-light);
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            padding: 30px 20px;
+            box-shadow: 4px 0 15px var(--shadow-heavy);
+            display: flex;
+            flex-direction: column;
+            border-right: 3px solid var(--accent-yellow);
+        }
+        .sidebar .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-yellow);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background-color: rgba(236, 201, 75, 0.2);
+            color: var(--accent-yellow);
+            transform: translateX(5px);
+            box-shadow: 0 0 15px rgba(236, 201, 75, 0.4);
+        }
+        .sidebar-nav a .fa-solid {
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 30px;
+        }
+        .top-bar h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--accent-yellow);
+            margin: 0;
+        }
+        .top-bar p {
+            font-size: 1.1em;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .tasks-and-management {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            flex-grow: 1; /* Ocupa el espacio restante */
+        }
+        .quick-tasks {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow-heavy);
+        }
+        .quick-tasks h2 {
+            font-size: 1.5em;
+            color: var(--accent-yellow);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .task-link {
+            display: block;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+            font-weight: 500;
+            border-left: 5px solid var(--accent-blue);
+        }
+        .task-link:hover {
+            background: #15223a;
+            color: var(--accent-green);
+            border-left-color: var(--accent-green);
+            cursor: pointer;
+        }
+
+
+        .management-table-container {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow-heavy);
+            display: flex;
+            flex-direction: column;
+        }
+        .management-table-container h2 {
+            font-size: 1.5em;
+            color: var(--accent-yellow);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        #reportPreview {
+            flex-grow: 1;
+            background: #000000;
+            border: 3px dashed var(--accent-blue);
+            padding: 20px;
+            border-radius: 10px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .report-content {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            color: var(--text-light);
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        /* Estilos específicos para la simulación de ranking de IAs */
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 5px solid var(--accent-highlight);
+        }
+        .ranking-number {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: var(--accent-yellow);
+            width: 60px;
+            text-align: center;
+            margin-right: 20px;
+            text-shadow: 0 0 10px rgba(255,200,100,0.5);
+        }
+        .ranking-details h4 {
+            margin: 0 0 5px;
+            color: var(--accent-green);
+            font-size: 1.4em;
+        }
+        .ranking-details p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        .ranking-stats {
+            margin-left: auto;
+            text-align: right;
+        }
+        .ranking-stats .stat-value {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+        .ranking-stats .stat-label {
+            font-size: 0.8em;
+            color: var(--text-muted);
+        }
+
+
+        /* Estilos específicos para la simulación del gráfico de barras (Usuarios) */
+        .bar-chart-container {
+            width: 90%;
+            max-width: 500px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 10px;
+        }
+        .chart-bar-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+        }
+        .bar-label {
+            width: 150px;
+            font-weight: 600;
+            color: var(--accent-highlight);
+        }
+        .bar-wrap {
+            flex-grow: 1;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 10px;
+        }
+        .bar {
+            height: 100%;
+            background: var(--accent-blue);
+            transition: width 1s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 5px;
+            color: var(--bg-primary);
+            font-weight: 700;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        .bar[data-role="maestro"] { background: var(--accent-green); }
+        .bar[data-role="alumno"] { background: var(--accent-blue); }
+        .bar[data-role="admin"] { background: var(--accent-red); }
+        
+        /* Estilos del contenedor del gráfico para el reporte de vistas */
+        #pieChartVisitasReport {
+            height: 300px; /* Altura fija para el gráfico */
+            max-width: 100%;
+        }
+
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 3px solid var(--accent-yellow);
+            }
+            .main-content {
+                padding: 20px;
+            }
+            .tasks-and-management {
+                grid-template-columns: 1fr;
+            }
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }

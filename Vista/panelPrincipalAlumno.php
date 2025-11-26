@@ -1,0 +1,145 @@
+<?php
+ini_set('session.cookie_path', '/');
+session_start();
+
+if (!isset($_SESSION['usuario_id']) || $_SESSION['rol'] !== 'alumno') {
+    header("Location: Menu_de_inicio.php");
+    exit;
+}
+
+$nombre     = htmlspecialchars($_SESSION['nombre']);
+$apellido   = htmlspecialchars($_SESSION['apellido']);
+$carrera    = htmlspecialchars($_SESSION['carrera']);
+$usuario_id = htmlspecialchars($_SESSION['usuario_id']);
+$rol        = htmlspecialchars($_SESSION['rol']);
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - IAulaNova (Alumno)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/panelPrincipalAlumno.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">IAulaNova</div>
+        
+        <div class="sidebar-nav-wrapper">
+            <nav class="sidebar-nav">
+                <a href="#" class="active">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="clases_alumno.php"> 
+                    <i class="fa-solid fa-chalkboard"></i>
+                    <span>Mis Clases</span>
+                </a>
+                <a href="../Controlador/obtenerCatalogoController.php">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Catálogo IA</span>
+                </a>
+                <a href="../Vista/foro.php">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Foro</span>
+                </a>
+                <a href="recomendaciones.php">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Recomendaciones</span>
+                </a>
+                <a href="miPerfil.php">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span>Mi Perfil</span>
+                </a>
+
+                
+                <a href="../Controlador/CerrarSesion.php" class="logout-link">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="sidebar-bottom"> 
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>Dashboard del Alumno</h1>
+            <div class="profile-info">
+                <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($nombre . "+" . $apellido); ?>&background=4299e1&color=0a1128&bold=true&size=128" alt="Avatar de usuario">
+                <span class="name"><?php echo $nombre; ?></span>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="section-card profile-summary-card">
+                <h2>Mi Resumen</h2>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 15px;">
+                    <div class="profile-summary">
+                        <div class="avatar">
+                            <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($nombre . "+" . $apellido); ?>&background=4299e1&color=0a1128&bold=true&size=128" alt="Avatar de usuario">
+                        </div> 
+                        <div class="details">
+                            <h3>¡Hola, <?php echo $nombre . " " . $apellido; ?>!</h3>
+                            <p>Carrera: <?php echo $carrera; ?></p>
+                        </div>
+                    </div>
+                    <a href="#" class="action-button">Ver Perfil Completo</a>
+                </div>
+            </div>
+
+            <div class="section-card news-card">
+                <h2><i class="fa-solid fa-bullhorn"></i> Novedades</h2>
+                <ul class="news-list">
+                    <li class="news-item">
+                        <h4>¡Recordatorio! Entrega de Proyecto</h4>
+                        <p>El proyecto de Álgebra Lineal vence en 3 días.</p>
+                    </li>
+                    <li class="news-item">
+                        <h4>Nuevo Contenido en Programación</h4>
+                        <p>Se ha subido el módulo 5: Estructuras de Datos Avanzadas.</p>
+                    </li>
+                    <li class="news-item">
+                        <h4>Aviso Importante</h4>
+                        <p>Revisa el calendario académico para el periodo de exámenes.</p>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="section-card my-classes-card">
+                <h2><i class="fa-solid fa-graduation-cap"></i> Mis Clases Activas</h2>
+                <div class="class-list" id="dashboardActiveClassesList"> 
+                    <p style="text-align: center; color: var(--text-muted);">Cargando tus clases...</p>
+                </div>
+                <a href="clases_alumno.php" class="action-button">Ver Todas mis Clases</a> 
+            </div>
+
+
+            <div class="section-card ai-recommendations-card">
+                <h2><i class="fa-solid fa-robot"></i> IAs Destacadas para tu Estudio</h2>
+                
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdSRm4Er5KAUP_oQQdWYcROceLqUy4cmugqrrqseXABEDP5xw/viewform?usp=dialog" target="_blank" class="survey-button">
+                    Realizar encuesta para recomendaciones
+                </a>
+                
+                <div class="ai-rec-list" id="aiRecommendationsList">
+                    <p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">Cargando recomendaciones personalizadas...</p>
+                </div>
+
+            </div>
+            <div class="activity-chart">
+                <h2><i class="fa-solid fa-chart-bar"></i> Progreso Semanal</h2>
+                <div class="chart-placeholder">
+                    <p>Gráfico de progreso y actividad (próximamente)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/panelPrincipalAlumno.js"></script>
+</body>
+</html>
